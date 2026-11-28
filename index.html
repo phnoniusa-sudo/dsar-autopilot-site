@@ -297,11 +297,12 @@
     footer a { color: var(--accent); }
 
     .placeholder {
+      display: inline-block;
       color: var(--ink);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.86em;
       direction: ltr;
-      unicode-bidi: isolate;
+      unicode-bidi: isolate-override;
     }
 
     .disclaimer {
@@ -421,9 +422,7 @@
       <p>
         تماس — این یک نشانی نمونه است، نه یک صندوق پستی فعال:
       </p>
-      <p>
-        <span class="placeholder" lang="en" dir="ltr">contact@example.com</span>
-      </p>
+      <p dir="ltr" lang="en"><span class="placeholder">contact@example.com</span></p>
       <p>
         آزمایشگاه متن‌باز:
         <a href="https://github.com/phnoniusa-sudo/privacy-rights-ops-lab" lang="en" dir="ltr" rel="noopener noreferrer">Privacy Rights Ops Lab</a>

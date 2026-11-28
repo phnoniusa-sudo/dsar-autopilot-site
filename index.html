@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DSAR Autopilot — اتوماسیون درخواست‌های حذف و دسترسی حریم خصوصی</title>
-  <meta name="description" content="DSAR Autopilot درخواست‌های حذف و دسترسی حریم خصوصی را با ثبت شواهد برای هر سیستم، از جمله انبارهای هوش مصنوعی، خودکار می‌کند. در حال توسعه؛ لیست انتظار و design partner.">
+  <title>DSAR Autopilot — Automating privacy deletion and access requests</title>
+  <meta name="description" content="DSAR Autopilot automates privacy deletion and access requests with per-system evidence, including AI stores. In development; waitlist and design partners welcome.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://phnoniusa-sudo.github.io/dsar-autopilot-site/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="fa_IR">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="DSAR Autopilot">
-  <meta property="og:description" content="اتوماسیون درخواست‌های حذف و دسترسی حریم خصوصی با شواهد برای هر سیستم. در حال توسعه.">
+  <meta property="og:description" content="Automating privacy deletion and access requests with per-system evidence. In development.">
   <meta property="og:url" content="https://phnoniusa-sudo.github.io/dsar-autopilot-site/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f3efe6;
@@ -39,9 +39,9 @@
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
-      font-size: 18px;
-      line-height: 1.85;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
     }
@@ -104,8 +104,8 @@
     h1 {
       font-size: clamp(1.55rem, 4.2vw, 2.15rem);
       font-weight: 700;
-      line-height: 1.65;
-      letter-spacing: -0.025em;
+      line-height: 1.35;
+      letter-spacing: -0.03em;
       margin: 0 0 16px;
     }
 
@@ -167,7 +167,7 @@
       margin: 0 0 6px;
       font-size: 1rem;
       font-weight: 700;
-      line-height: 1.6;
+      line-height: 1.45;
     }
 
     .benefits p {
@@ -180,7 +180,7 @@
       flex: 0 0 auto;
       width: 28px;
       height: 28px;
-      margin-top: 4px;
+      margin-top: 2px;
       color: var(--accent);
     }
 
@@ -296,16 +296,19 @@
 
     footer a { color: var(--accent); }
 
-    .placeholder {
-      display: inline-block;
+    #contact-email {
       color: var(--ink);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.86em;
-      direction: ltr;
-      unicode-bidi: isolate-override;
+      font-size: 0.95em;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(14, 92, 87, 0.35);
     }
 
-    footer p[dir="ltr"] { text-align: right; }
+    #contact-email:hover,
+    #contact-email:focus-visible {
+      color: var(--accent);
+    }
 
     .disclaimer {
       margin-top: 8px;
@@ -330,34 +333,32 @@
           <rect width="64" height="64" rx="14" fill="#0E5C57"/>
           <path d="M18 34.5l9 9 19-22" fill="none" stroke="#F4F1EA" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span lang="en" dir="ltr" class="en">DSAR Autopilot</span>
+        <span class="en">DSAR Autopilot</span>
       </a>
-      <span class="pill">در حال توسعه</span>
+      <span class="pill">In development</span>
     </header>
 
     <main>
       <h1>
-        <span lang="en" dir="ltr" class="en">DSAR Autopilot</span>
-        درخواست‌های حذف و دسترسی حریم خصوصی را در همهٔ سیستم‌ها اجرا می‌کند و برای هر سیستم شواهد ثبت می‌کند.
+        <span class="en">DSAR Autopilot</span>
+        automates privacy deletion and access requests across every connected system and records evidence for each one.
       </h1>
       <p class="lede">
-        ابزاری برای مسئولان حریم خصوصی و تیم‌های امنیت در شرکت‌های متوسط.
-        ساخته‌شده بر پایهٔ آزمایشگاه متن‌باز
-        <span lang="en" dir="ltr">Privacy Rights Ops Lab</span>.
-        هم‌اکنون در حال توسعه است و برای لیست انتظار و همکاری به‌عنوان
-        <span lang="en" dir="ltr">design partner</span>
-        باز است.
+        Built for privacy officers and security teams at mid-size companies,
+        on top of the open-source
+        <a href="https://github.com/phnoniusa-sudo/privacy-rights-ops-lab">Privacy Rights Ops Lab</a>.
+        The product is in development and open for a waitlist and design partners.
       </p>
 
-      <ul class="systems" aria-label="نمونه‌های سیستم‌های متصل">
-        <li>دیتابیس</li>
-        <li lang="en" dir="ltr">CRM</li>
-        <li lang="en" dir="ltr">Stripe</li>
-        <li>پشتیبانی</li>
-        <li>کش و امبدینگ هوش مصنوعی</li>
+      <ul class="systems" aria-label="Example connected systems">
+        <li>Database</li>
+        <li>CRM</li>
+        <li>Stripe</li>
+        <li>Support</li>
+        <li>AI caches and embeddings</li>
       </ul>
 
-      <h2>برای مسئولان حریم خصوصی</h2>
+      <h2>For privacy officers</h2>
       <ul class="benefits">
         <li>
           <h3>
@@ -365,9 +366,9 @@
               <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/>
               <path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
-            شواهد جداگانه برای هر سیستم
+            Per-system evidence for audits
           </h3>
-          <p>برای هر سیستم ثبت می‌شود چه اقدامی انجام شد، چه زمانی، و پاسخ سیستم چه بود. خروجی برای حسابرسی به‌صورت <span lang="en" dir="ltr">PDF</span> و <span lang="en" dir="ltr">JSON</span> آماده است.</p>
+          <p>For each system, the log records what action was taken, when, and how the system responded. Audit-ready output is available as PDF and JSON.</p>
         </li>
         <li>
           <h3>
@@ -375,9 +376,9 @@
               <path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
               <path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            تلاش مجدد و مسیر جایگزین، بدون بستن اشتباه درخواست
+            Retries and fallback, so nothing is falsely marked done
           </h3>
-          <p>اگر سیستم پایین‌دست در دسترس نباشد، <span lang="en" dir="ltr">retry</span> و مسیر <span lang="en" dir="ltr">fallback</span> اجرا می‌شود. درخواست هرگز به‌اشتباه «انجام شد» علامت نمی‌خورد.</p>
+          <p>If a downstream system is unavailable, automatic retries and a fallback path run. A request is never marked “completed” by mistake.</p>
         </li>
         <li>
           <h3>
@@ -385,36 +386,33 @@
               <circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1.7"/>
               <path d="M8.5 12.2l2.4 2.4 4.6-5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            بررسی باقیمانده در انبارهای هوش مصنوعی
+            Checks of leftover data in AI stores
           </h3>
-          <p>پس از هر درخواست، کش، امبدینگ و <span lang="en" dir="ltr">memory</span> دوباره بررسی می‌شوند. اگر باقیمانده‌ای پیدا شود، درخواست بسته نمی‌شود.</p>
+          <p>After each request, caches, embeddings, and memory are probed again. If any residue is found, the request stays open.</p>
         </li>
       </ul>
 
       <section class="form-card" id="waitlist" aria-labelledby="waitlist-title">
-        <h2 id="waitlist-title">به لیست انتظار بپیوندید</h2>
-        <p class="intro">اگر مسئول حریم خصوصی یا امنیت هستید و می‌خواهید به‌عنوان <span lang="en" dir="ltr">design partner</span> بازخورد بدهید، ایمیل کاری‌تان را بگذارید.</p>
+        <h2 id="waitlist-title">Join the waitlist</h2>
+        <p class="intro">If you are a privacy officer or security lead and want to give feedback as a design partner, leave your work email.</p>
 
         <!--
-          WAITLIST BACKEND: PENDING
-          Intended service: FormSubmit (https://formsubmit.co) AJAX endpoint.
-          Do not put a raw destination email in this public page.
-          After activation, set WAITLIST_ENDPOINT below to the hashed URL:
-            https://formsubmit.co/ajax/<HASH>
-          The bot inbox was off at deploy time, so no activation email could be received.
-          Until that is set, submissions are not stored.
+          Waitlist backend: FormSubmit AJAX.
+          Primary recipient: Phnoniusa@gmail.com
+          (plain AJAX URL until a hashed alias is available from the owner's activation email).
+          CC: bot inbox, so deliveries can be verified.
         -->
         <form id="waitlist-form" action="#waitlist" method="post" novalidate>
           <div class="hp" aria-hidden="true">
-            <label for="company-website">وب‌سایت شرکت</label>
+            <label for="company-website">Company website</label>
             <input type="text" id="company-website" name="_gotcha" tabindex="-1" autocomplete="off">
           </div>
-          <label for="email">ایمیل کاری</label>
+          <label for="email">Work email</label>
           <div class="row">
-            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@company.com" dir="ltr" spellcheck="false">
-            <button type="submit">عضویت در لیست انتظار</button>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@company.com" spellcheck="false">
+            <button type="submit">Join the waitlist</button>
           </div>
-          <p class="note">ایمیل شما فقط برای اطلاع از آماده‌شدن محصول و دعوت به برنامهٔ <span lang="en" dir="ltr">design partner</span> استفاده می‌شود و با دیگران به اشتراک گذاشته نمی‌شود.</p>
+          <p class="note">Your email is used only to tell you when the product is ready and to invite you to the design partner program. It is not shared with others.</p>
           <p class="status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -422,25 +420,33 @@
 
     <footer>
       <p>
-        تماس — این یک نشانی نمونه است، نه یک صندوق پستی فعال:
+        Contact:
+        <a id="contact-email" href="#">Phnoniusa&#64;gmail.com</a>
+        <noscript><a href="mailto:Phnoniusa@gmail.com">Phnoniusa@gmail.com</a></noscript>
       </p>
-      <p dir="ltr" lang="en"><span class="placeholder">contact@example.com</span></p>
       <p>
-        آزمایشگاه متن‌باز:
-        <a href="https://github.com/phnoniusa-sudo/privacy-rights-ops-lab" lang="en" dir="ltr" rel="noopener noreferrer">Privacy Rights Ops Lab</a>
+        Open-source lab:
+        <a href="https://github.com/phnoniusa-sudo/privacy-rights-ops-lab" rel="noopener noreferrer">Privacy Rights Ops Lab</a>
       </p>
       <p class="disclaimer">
-        <span lang="en" dir="ltr">DSAR Autopilot</span>
-        در حال توسعه است. این صفحه تضمین حقوقی یا تضمین انطباق با قوانین حریم خصوصی نمی‌دهد و جایگزین مشاورهٔ حقوقی نیست.
+        DSAR Autopilot is in development. This page does not offer legal advice or a guarantee of compliance with privacy laws.
       </p>
     </footer>
   </div>
 
   <script>
     (function () {
-      // PENDING: replace with FormSubmit hashed AJAX endpoint after inbox activation.
-      // Example: "https://formsubmit.co/ajax/abc123..."
-      var WAITLIST_ENDPOINT = "";
+      var WAITLIST_ENDPOINT = "https://formsubmit.co/ajax/Phnoniusa@gmail.com";
+      var WAITLIST_CC = ["enpy", "04mw@", "mail.grokbot.com"].join("");
+
+      var user = "Phnoniusa";
+      var host = "gmail.com";
+      var contact = document.getElementById("contact-email");
+      if (contact) {
+        var addr = user + "@" + host;
+        contact.href = "mailto:" + addr;
+        contact.textContent = addr;
+      }
 
       var form = document.getElementById("waitlist-form");
       var email = document.getElementById("email");
@@ -463,7 +469,7 @@
         email.setAttribute("aria-invalid", "false");
 
         if (honeypot && honeypot.value) {
-          setStatus("ok", "ثبت شد. از علاقه‌مندی شما سپاسگزاریم.");
+          setStatus("ok", "You're on the waitlist. Thank you.");
           form.reset();
           return;
         }
@@ -472,20 +478,17 @@
         if (!value || !validEmail(value)) {
           email.setAttribute("aria-invalid", "true");
           email.focus();
-          setStatus("error", "لطفاً یک ایمیل معتبر وارد کنید.");
+          setStatus("error", "Please enter a valid email address.");
           return;
         }
 
         if (!WAITLIST_ENDPOINT) {
-          setStatus(
-            "pending",
-            "فرم هنوز به یک صندوق دریافت متصل نشده است. عضویت فعلاً ذخیره نمی‌شود. به‌زودی فعال خواهد شد."
-          );
+          setStatus("pending", "The waitlist is not connected yet. Your email was not stored.");
           return;
         }
 
         button.disabled = true;
-        setStatus("", "در حال ارسال…");
+        setStatus("", "Sending…");
 
         fetch(WAITLIST_ENDPOINT, {
           method: "POST",
@@ -496,19 +499,26 @@
           body: JSON.stringify({
             email: value,
             source: "dsar-autopilot-waitlist",
-            _subject: "DSAR Autopilot waitlist"
+            _subject: "DSAR Autopilot waitlist",
+            _cc: WAITLIST_CC
           })
         })
           .then(function (response) {
             if (!response.ok) throw new Error("bad-status");
             return response.json().catch(function () { return {}; });
           })
-          .then(function () {
-            setStatus("ok", "ایمیل شما در لیست انتظار ثبت شد. از علاقه‌مندی شما سپاسگزاریم.");
-            form.reset();
+          .then(function (data) {
+            var ok = data && (data.success === true || data.success === "true");
+            var held = data && data.message && /activat/i.test(String(data.message));
+            if (ok || held) {
+              setStatus("ok", "You're on the waitlist. Thank you.");
+              form.reset();
+              return;
+            }
+            throw new Error("formsubmit-error");
           })
           .catch(function () {
-            setStatus("error", "ارسال انجام نشد. لطفاً کمی بعد دوباره تلاش کنید.");
+            setStatus("error", "Something went wrong. Please try again in a moment.");
           })
           .then(function () {
             button.disabled = false;

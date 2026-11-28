@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSAR Autopilot — اتوماسیون درخواست‌های حذف و دسترسی حریم خصوصی</title>
+  <meta name="description" content="DSAR Autopilot درخواست‌های حذف و دسترسی حریم خصوصی را با ثبت شواهد برای هر سیستم، از جمله انبارهای هوش مصنوعی، خودکار می‌کند. در حال توسعه؛ لیست انتظار و design partner.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://phnoniusa-sudo.github.io/dsar-autopilot-site/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="DSAR Autopilot">
+  <meta property="og:description" content="اتوماسیون درخواست‌های حذف و دسترسی حریم خصوصی با شواهد برای هر سیستم. در حال توسعه.">
+  <meta property="og:url" content="https://phnoniusa-sudo.github.io/dsar-autopilot-site/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --bg-card: #fffcf7;
+      --ink: #1b2430;
+      --muted: #4d5968;
+      --line: #d8d1c4;
+      --accent: #0e5c57;
+      --accent-hover: #0a4743;
+      --accent-soft: #e4f1ef;
+      --danger: #8b2e2e;
+      --ok: #0e5c57;
+      --shadow: 0 10px 30px rgba(27, 36, 48, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+      font-size: 18px;
+      line-height: 1.85;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 100% 0%, rgba(14, 92, 87, 0.08), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(14, 92, 87, 0.05), transparent 50%);
+    }
+
+    .wrap {
+      width: min(780px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand svg { display: block; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(14, 92, 87, 0.18);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 4.2vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.65;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+    }
+
+    .lede {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .en {
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .systems {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 56px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .systems li {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 16px;
+    }
+
+    .benefits {
+      display: grid;
+      gap: 14px;
+      margin: 0 0 56px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .benefits li {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .benefits h3 {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .benefits p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .icon {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      margin-top: 4px;
+      color: var(--accent);
+    }
+
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 26px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-card h2 { margin-bottom: 6px; }
+
+    .form-card .intro {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    form { display: grid; gap: 10px; }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    input[type="email"] {
+      flex: 1;
+      width: 100%;
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    input[type="email"]:focus {
+      outline: 2px solid rgba(14, 92, 87, 0.35);
+      border-color: var(--accent);
+    }
+
+    input[type="email"][aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    .hp {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    button[type="submit"] {
+      appearance: none;
+      border: 0;
+      background: var(--accent);
+      color: #f7fffe;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 12px 18px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button[type="submit"]:hover,
+    button[type="submit"]:focus-visible {
+      background: var(--accent-hover);
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .note, .status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+      line-height: 1.7;
+    }
+
+    .status[data-kind="ok"] { color: var(--ok); font-weight: 600; }
+    .status[data-kind="error"] { color: var(--danger); font-weight: 600; }
+    .status[data-kind="pending"] { color: #6a4a16; font-weight: 600; }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    footer p { margin: 0 0 10px; }
+
+    footer a { color: var(--accent); }
+
+    .placeholder {
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .disclaimer {
+      margin-top: 8px;
+      color: #6b7380;
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 780px); padding-top: 20px; }
+      header.top { margin-bottom: 36px; }
+      .row { flex-direction: column; }
+      button[type="submit"] { width: 100%; }
+      .form-card { padding: 22px 18px 18px; }
+      h1 { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./">
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0E5C57"/>
+          <path d="M18 34.5l9 9 19-22" fill="none" stroke="#F4F1EA" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span lang="en" dir="ltr" class="en">DSAR Autopilot</span>
+      </a>
+      <span class="pill">در حال توسعه</span>
+    </header>
+
+    <main>
+      <h1>
+        <span lang="en" dir="ltr" class="en">DSAR Autopilot</span>
+        درخواست‌های حذف و دسترسی حریم خصوصی را در همهٔ سیستم‌ها اجرا می‌کند و برای هر سیستم شواهد ثبت می‌کند.
+      </h1>
+      <p class="lede">
+        ابزاری برای مسئولان حریم خصوصی و تیم‌های امنیت در شرکت‌های متوسط.
+        ساخته‌شده بر پایهٔ آزمایشگاه متن‌باز
+        <span lang="en" dir="ltr">Privacy Rights Ops Lab</span>.
+        هم‌اکنون در حال توسعه است و برای لیست انتظار و همکاری به‌عنوان
+        <span lang="en" dir="ltr">design partner</span>
+        باز است.
+      </p>
+
+      <ul class="systems" aria-label="نمونه‌های سیستم‌های متصل">
+        <li>دیتابیس</li>
+        <li lang="en" dir="ltr">CRM</li>
+        <li lang="en" dir="ltr">Stripe</li>
+        <li>پشتیبانی</li>
+        <li>کش و امبدینگ هوش مصنوعی</li>
+      </ul>
+
+      <h2>برای مسئولان حریم خصوصی</h2>
+      <ul class="benefits">
+        <li>
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            شواهد جداگانه برای هر سیستم
+          </h3>
+          <p>برای هر سیستم ثبت می‌شود چه اقدامی انجام شد، چه زمانی، و پاسخ سیستم چه بود. خروجی برای حسابرسی به‌صورت <span lang="en" dir="ltr">PDF</span> و <span lang="en" dir="ltr">JSON</span> آماده است.</p>
+        </li>
+        <li>
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M17 3v4h4M7 21v-4H3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            تلاش مجدد و مسیر جایگزین، بدون بستن اشتباه درخواست
+          </h3>
+          <p>اگر سیستم پایین‌دست در دسترس نباشد، <span lang="en" dir="ltr">retry</span> و مسیر <span lang="en" dir="ltr">fallback</span> اجرا می‌شود. درخواست هرگز به‌اشتباه «انجام شد» علامت نمی‌خورد.</p>
+        </li>
+        <li>
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M8.5 12.2l2.4 2.4 4.6-5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            بررسی باقیمانده در انبارهای هوش مصنوعی
+          </h3>
+          <p>پس از هر درخواست، کش، امبدینگ و <span lang="en" dir="ltr">memory</span> دوباره بررسی می‌شوند. اگر باقیمانده‌ای پیدا شود، درخواست بسته نمی‌شود.</p>
+        </li>
+      </ul>
+
+      <section class="form-card" id="waitlist" aria-labelledby="waitlist-title">
+        <h2 id="waitlist-title">به لیست انتظار بپیوندید</h2>
+        <p class="intro">اگر مسئول حریم خصوصی یا امنیت هستید و می‌خواهید به‌عنوان <span lang="en" dir="ltr">design partner</span> بازخورد بدهید، ایمیل کاری‌تان را بگذارید.</p>
+
+        <!--
+          WAITLIST BACKEND: PENDING
+          Intended service: FormSubmit (https://formsubmit.co) AJAX endpoint.
+          Do not put a raw destination email in this public page.
+          After activation, set WAITLIST_ENDPOINT below to the hashed URL:
+            https://formsubmit.co/ajax/<HASH>
+          The bot inbox was off at deploy time, so no activation email could be received.
+          Until that is set, submissions are not stored.
+        -->
+        <form id="waitlist-form" action="#waitlist" method="post" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="company-website">وب‌سایت شرکت</label>
+            <input type="text" id="company-website" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+          <label for="email">ایمیل کاری</label>
+          <div class="row">
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@company.com" dir="ltr" spellcheck="false">
+            <button type="submit">عضویت در لیست انتظار</button>
+          </div>
+          <p class="note">ایمیل شما فقط برای اطلاع از آماده‌شدن محصول و دعوت به برنامهٔ <span lang="en" dir="ltr">design partner</span> استفاده می‌شود و با دیگران به اشتراک گذاشته نمی‌شود.</p>
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        تماس:
+        <span class="placeholder" lang="en" dir="ltr" title="این یک نشانی نمونه است، نه صندوق واقعی">contact@example.com</span>
+        — این یک نشانی نمونه است، نه یک صندوق پستی فعال.
+      </p>
+      <p>
+        آزمایشگاه متن‌باز:
+        <a href="https://github.com/phnoniusa-sudo/privacy-rights-ops-lab" lang="en" dir="ltr" rel="noopener noreferrer">Privacy Rights Ops Lab</a>
+      </p>
+      <p class="disclaimer">
+        <span lang="en" dir="ltr">DSAR Autopilot</span>
+        در حال توسعه است. این صفحه تضمین حقوقی یا تضمین انطباق با قوانین حریم خصوصی نمی‌دهد و جایگزین مشاورهٔ حقوقی نیست.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // PENDING: replace with FormSubmit hashed AJAX endpoint after inbox activation.
+      // Example: "https://formsubmit.co/ajax/abc123..."
+      var WAITLIST_ENDPOINT = "";
+
+      var form = document.getElementById("waitlist-form");
+      var email = document.getElementById("email");
+      var honeypot = document.getElementById("company-website");
+      var status = document.getElementById("form-status");
+      var button = form.querySelector('button[type="submit"]');
+
+      function setStatus(kind, text) {
+        status.dataset.kind = kind || "";
+        status.textContent = text || "";
+      }
+
+      function validEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        setStatus("", "");
+        email.setAttribute("aria-invalid", "false");
+
+        if (honeypot && honeypot.value) {
+          setStatus("ok", "ثبت شد. از علاقه‌مندی شما سپاسگزاریم.");
+          form.reset();
+          return;
+        }
+
+        var value = (email.value || "").trim();
+        if (!value || !validEmail(value)) {
+          email.setAttribute("aria-invalid", "true");
+          email.focus();
+          setStatus("error", "لطفاً یک ایمیل معتبر وارد کنید.");
+          return;
+        }
+
+        if (!WAITLIST_ENDPOINT) {
+          setStatus(
+            "pending",
+            "فرم هنوز به یک صندوق دریافت متصل نشده است. عضویت فعلاً ذخیره نمی‌شود. به‌زودی فعال خواهد شد."
+          );
+          return;
+        }
+
+        button.disabled = true;
+        setStatus("", "در حال ارسال…");
+
+        fetch(WAITLIST_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            email: value,
+            source: "dsar-autopilot-waitlist",
+            _subject: "DSAR Autopilot waitlist"
+          })
+        })
+          .then(function (response) {
+            if (!response.ok) throw new Error("bad-status");
+            return response.json().catch(function () { return {}; });
+          })
+          .then(function () {
+            setStatus("ok", "ایمیل شما در لیست انتظار ثبت شد. از علاقه‌مندی شما سپاسگزاریم.");
+            form.reset();
+          })
+          .catch(function () {
+            setStatus("error", "ارسال انجام نشد. لطفاً کمی بعد دوباره تلاش کنید.");
+          })
+          .then(function () {
+            button.disabled = false;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

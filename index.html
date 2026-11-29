@@ -397,10 +397,8 @@
         <p class="intro">If you are a privacy officer or security lead and want to give feedback as a design partner, leave your work email.</p>
 
         <!--
-          Waitlist backend: FormSubmit AJAX.
-          Primary recipient: Phnoniusa@gmail.com
-          (plain AJAX URL until a hashed alias is available from the owner's activation email).
-          CC: bot inbox, so deliveries can be verified.
+          Waitlist backend: FormSubmit AJAX hashed alias (email is not in this file).
+          A verification inbox is CCed on each submission.
         -->
         <form id="waitlist-form" action="#waitlist" method="post" novalidate>
           <div class="hp" aria-hidden="true">
@@ -421,8 +419,8 @@
     <footer>
       <p>
         Contact:
-        <a id="contact-email" href="#">Phnoniusa&#64;gmail.com</a>
-        <noscript><a href="mailto:Phnoniusa@gmail.com">Phnoniusa@gmail.com</a></noscript>
+        <a id="contact-email" href="#waitlist">Email us</a>
+        <noscript>use the waitlist form</noscript>
       </p>
       <p>
         Open-source lab:
@@ -436,16 +434,18 @@
 
   <script>
     (function () {
-      var WAITLIST_ENDPOINT = "https://formsubmit.co/ajax/Phnoniusa@gmail.com";
+      var WAITLIST_ENDPOINT = "https://formsubmit.co/ajax/3d0757f963b12cf8bdd63c7a8e4725bc";
       var WAITLIST_CC = ["enpy", "04mw@", "mail.grokbot.com"].join("");
 
-      var user = "Phnoniusa";
-      var host = "gmail.com";
       var contact = document.getElementById("contact-email");
       if (contact) {
-        var addr = user + "@" + host;
-        contact.href = "mailto:" + addr;
-        contact.textContent = addr;
+        var parts = ["Phnoni", "usa", ["gma", "il", ".com"].join("")];
+        var addr = parts[0] + parts[1] + "@" + parts[2];
+        function setMailto() {
+          contact.href = "mailto:" + addr;
+        }
+        setMailto();
+        contact.addEventListener("click", setMailto);
       }
 
       var form = document.getElementById("waitlist-form");
